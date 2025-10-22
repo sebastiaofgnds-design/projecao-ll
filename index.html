@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leve & Lave – Projeção Financeira Interativa</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: #f9fafb;
+            color: #111827;
+            line-height: 1.5;
+        }
+        
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 1.5rem;
+        }
+        
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .subtitle {
+            font-size: 0.875rem;
+            color: #6b7280;
+        }
+        
+        .card {
+            background-color: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+        }
+        
+        .card-content {
+            padding: 1.5rem;
+        }
+        
+        h2 {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .grid {
+            display: grid;
+            gap: 1.5rem;
+        }
+        
+        .grid-cols-1 {
+            grid-template-columns: repeat(1, minmax(0, 1fr));
+        }
+        
+        .grid-cols-2 {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        
+        .grid-cols-3 {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        
+        .grid-cols-4 {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+        
+        .grid-cols-6 {
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+        }
+        
+        .grid-cols-12 {
+            grid-template-columns: repeat(12, minmax(0, 1fr));
+        }
+        
+        @media (min-width: 768px) {
+            .md\:grid-cols-2 {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            
+            .md\:grid-cols-3 {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+            
+            .md\:grid-cols-4 {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+            }
+            
+            .md\:grid-cols-6 {
+                grid-template-columns: repeat(6, minmax(0, 1fr));
+            }
+            
+            .md\:grid-cols-12 {
+                grid-template-columns: repeat(12, minmax(0, 1fr));
+            }
+        }
+        
+        .space-y-2 > * + * {
+            margin-top: 0.5rem;
+        }
+        
+        .space-y-3 > * + * {
+            margin-top: 0.75rem;
+        }
+        
+        .space-y-4 > * + * {
+            margin-top: 1rem;
+        }
+        
+        .space-y-6 > * + * {
+            margin-top: 1.5rem;
+        }
+        
+        .label {
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin-bottom: 0.25rem;
+            display: block;
+        }
+        
+        .input {
+            width: 100%;
+            padding: 0.5rem 0.75rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+            transition: border-color 0.15s ease-in-out;
+        }
+        
+        .input:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+        
+        .button {
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.15s ease-in-out;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+        
+        .button-primary {
+            background-color: #3b82f6;
+            color: white;
+        }
+        
+        .button-primary:hover {
+            background-color: #2563eb;
+        }
+        
+        .button-secondary {
+            background-color: #f3f4f6;
+            color: #111827;
+        }
+        
+        .button-secondary:hover {
+            background-color: #e5e7eb;
+        }
+        
+        .button-ghost {
+            background-color: transparent;
+            color: #6b7280;
+        }
+        
+        .button-ghost:hover {
+            background-color: #f3f4f6;
+        }
+        
+        .button-outline {
+            background-color: transparent;
+            color: #3b82f6;
+            border: 1px solid #d1d5db;
+        }
+        
+        .button-outline:hover {
+            background-color: #f3f4f6;
+        }
+        
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 2.5rem;
+            height: 1.25rem;
+        }
+        
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #d1d5db;
+            transition: .4s;
+            border-radius: 1.25rem;
+        }
+        
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 0.875rem;
+            width: 0.875rem;
+            left: 0.1875rem;
+            bottom: 0.1875rem;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        
+        input:checked + .slider {
+            background-color: #3b82f6;
+        }
+        
+        input:checked + .slider:before {
+            transform: translateX(1.25rem);
+        }
+        
+        .bg-neutral-50 {
+            background-color: #f9fafb;
+        }
+        
+        .bg-neutral-100 {
+            background-color: #f3f4f6;
+        }
+        
+        .bg-white {
+            background-color: white;
+        }
+        
+        .bg-blue-50 {
+            background-color: #eff6ff;
+        }
+        
+        .text-sm {
+            font-size: 0.875rem;
+        }
+        
+        .text-xs {
+            font-size: 0.75rem;
+        }
+        
+        .text-neutral-500 {
+            color: #6b7280;
+        }
+        
+        .text-neutral-600 {
+            color: #4b5563;
+        }
+        
+        .text-neutral-700 {
+            color: #374151;
+        }
+        
+        .text-emerald-600 {
+            color: #059669;
+        }
+        
+        .text-rose-600 {
+            color: #e11d48;
+        }
+        
+        .text-blue-600 {
+            color: #2563eb;
+        }
+        
+        .font-medium {
+            font-weight: 500;
+        }
+        
+        .font-semibold {
+            font-weight: 600;
+        }
+        
+        .font-bold {
+            font-weight: 700;
+        }
+        
+        .rounded-xl {
+            border-radius: 0.75rem;
+        }
+        
+        .rounded-2xl {
+            border-radius: 1rem;
+        }
+        
+        .border {
+            border: 1px solid #e5e7eb;
+        }
+        
+        .border-t {
+            border-top: 1px solid #e5e7eb;
+        }
+        
+        .p-2 {
+            padding: 0.5rem;
+        }
+        
+        .p-3 {
+            padding: 0.75rem;
+        }
+        
+        .p-4 {
+            padding: 1rem;
+        }
+        
+        .p-6 {
+            padding: 1.5rem;
+        }
+        
+        .py-1 {
+            padding-top: 0.25rem;
+            padding-bottom: 0.25rem;
+        }
+        
+        .py-2 {
+            padding-top: 0.5rem;
+            padding-bottom: 0.5rem;
+        }
+        
+        .mt-2 {
+            margin-top: 0.5rem;
+        }
+        
+        .mt-3 {
+            margin-top: 0.75rem;
+        }
+        
+        .mt-4 {
+            margin-top: 1rem;
+        }
+        
+        .mb-2 {
+            margin-bottom: 0.5rem;
+        }
+        
+        .mb-3 {
+            margin-bottom: 0.75rem;
+        }
+        
+        .mb-4 {
+            margin-bottom: 1rem;
+        }
+        
+        .flex {
+            display: flex;
+        }
+        
+        .items-center {
+            align-items: center;
+        }
+        
+        .justify-between {
+            justify-content: space-between;
+        }
+        
+        .justify-end {
+            justify-content: flex-end;
+        }
+        
+        .gap-2 {
+            gap: 0.5rem;
+        }
+        
+        .gap-3 {
+            gap: 0.75rem;
+        }
+        
+        .overflow-x-auto {
+            overflow-x: auto;
+        }
+        
+        .w-full {
+            width: 100%;
+        }
+        
+        .h-72 {
+            height: 18rem;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th {
+            text-align: left;
+            padding: 0.5rem 0.5rem 0.5rem 0;
+            color: #4b5563;
+            font-size: 0.875rem;
+        }
+        
+        td {
+            padding: 0.25rem 0.5rem 0.25rem 0;
+            font-size: 0.875rem;
+        }
+        
+        .text-right {
+            text-align: right;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            border-radius: 0.75rem;
+            max-width: 48rem;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 1.5rem;
+        }
+        
+        .modal-header {
+            margin-bottom: 1rem;
+        }
+        
+        .modal-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+        }
+        
+        .modal-description {
+            font-size: 0.875rem;
+            color: #6b7280;
+        }
+        
+        .close-modal {
+            float: right;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #6b7280;
+        }
+        
+        .close-modal:hover {
+            color: #374151;
+        }
+        
+        .chart-container {
+            position: relative;
+            height: 18rem;
+            width: 100%;
+        }
+        
+        .footer {
+            text-align: center;
+            font-size: 0.75rem;
+            color: #6b7280;
+            padding-top: 0.5rem;
+            padding-bottom: 2.5rem;
+        }
+        
+        .scenario-card {
+            border: 1px solid #e5e7eb;
+            border-radius: 1rem;
+            padding: 1rem;
+        }
+        
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.25rem;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            background-color: #f3f4f6;
+        }
+        
+        .list-disc {
+            list-style-type: disc;
+            padding-left: 1.5rem;
+        }
+        
+        .list-disc li {
+            margin-bottom: 0.25rem;
+        }
+        
+        .cost-card {
+            background-color: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.75rem;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.2s ease;
+        }
+        
+        .cost-card:hover {
+            background-color: #f3f4f6;
+            border-color: #d1d5db;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        .cost-card.editing {
+            background-color: #eff6ff;
+            border-color: #3b82f6;
+        }
+        
+        .cost-info {
+            flex: 1;
+        }
+        
+        .cost-name {
+            font-weight: 500;
+            font-size: 0.875rem;
+            margin-bottom: 0.25rem;
+        }
+        
+        .cost-value {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #2563eb;
+        }
+        
+        .cost-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .chart-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+            width: 100%;
+        }
+        
+        .editable {
+            width: 100%;
+            padding: 2px 4px;
+            border: 1px solid #9ca3af;
+            border-radius: 0.25rem;
+            font-family: inherit;
+        }
+        
+        .editable.cost-name-input {
+            font-weight: 500;
+            font-size: 0.875rem;
+            margin-bottom: 0.25rem;
+        }
+        
+        .editable.cost-value-input {
+            font-size: 1rem;
+            font-weight: 600;
+        }
+        
+        .editable:focus {
+            outline: 1px solid #3b82f6;
+            border-color: #3b82f6;
+            background-color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="min-h-screen w-full bg-neutral-50">
+        <div class="container">
+            <header>
+                <div>
+                    <h1>Leve & Lave – Projeção Financeira Interativa</h1>
+                    <p class="subtitle">Parâmetros fixos conforme planilha. Ajuste apenas os campos disponíveis.</p>
+                </div>
+                <div class="flex gap-2">
+                    <button id="exportCSV" class="button button-secondary">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                        Exportar CSV
+                    </button>
+                </div>
+            </header>
+
+            <!-- Preço e Royalties -->
+            <div class="card">
+                <div class="card-content">
+                    <h2>Preço e Royalties</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="space-y-2">
+                            <label class="label">Preço por ciclo (R$)</label>
+                            <input type="number" id="pricePerCycle" class="input" step="0.01" value="14.9">
+                        </div>
+                        <div class="space-y-2">
+                            <label class="label">Royalties (fixo mensal, R$)</label>
+                            <input type="number" id="royaltiesFixed" class="input" step="0.01" value="0">
+                        </div>
+                        <div class="space-y-2">
+                            <label class="label">Taxas e Impostos (fixos)</label>
+                            <div class="rounded-2xl border p-3 text-sm">
+                                Taxa de recebimento: 2.00% • Impostos: 4.00%
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-4 rounded-2xl bg-neutral-100 p-4 text-sm">
+                        <p>
+                            <span class="font-medium">Custos variáveis fixos por lavagem:</span> <span id="unitWashBase">R$ 3,21</span> • <span class="font-medium">por secagem:</span> <span id="unitDryBase">R$ 2,75</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Operação e capacidade -->
+            <div class="card">
+                <div class="card-content">
+                    <h2>Operação & Capacidade</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-6 gap-6">
+                        <div class="space-y-2">
+                            <label class="label">Lavadoras (unid.)</label>
+                            <input type="number" id="washers" class="input" value="3">
+                        </div>
+                        <div class="space-y-2">
+                            <label class="label">Secadoras (unid.)</label>
+                            <input type="number" id="dryers" class="input" value="3">
+                        </div>
+                        <div class="space-y-2">
+                            <label class="label">Dias de operação/mês</label>
+                            <input type="number" id="operatingDays" class="input" value="30">
+                        </div>
+                        <div class="space-y-2">
+                            <label class="label">Funcionamento 24h</label>
+                            <div class="flex items-center gap-3">
+                                <label class="switch">
+                                    <input type="checkbox" id="is24h">
+                                    <span class="slider"></span>
+                                </label>
+                                <span class="text-sm text-neutral-600" id="is24hText">Não</span>
+                            </div>
+                        </div>
+                        <div class="space-y-2" id="openTimeContainer">
+                            <label class="label">Abertura</label>
+                            <input type="time" id="openTime" class="input" value="08:00">
+                        </div>
+                        <div class="space-y-2" id="closeTimeContainer">
+                            <label class="label">Fechamento</label>
+                            <input type="time" id="closeTime" class="input" value="22:00">
+                        </div>
+                    </div>
+                    <div class="mt-4 grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="rounded-2xl bg-neutral-100 p-4 text-sm">
+                            <div><span class="font-medium">Horas/dia abertas:</span> <span id="hoursOpen">14.00</span> h</div>
+                            <div><span class="font-medium">Capacidade mensal (lavagem):</span> <span id="monthlyWashCap">0</span></div>
+                            <div><span class="font-medium">Capacidade mensal (secagem):</span> <span id="monthlyDryCap">0</span></div>
+                        </div>
+                        <div class="rounded-2xl bg-neutral-100 p-4 text-sm">
+                            <label class="text-xs text-neutral-600">Proporção de ciclos (deve somar 100%)</label>
+                            <div class="mt-2 grid grid-cols-2 gap-3">
+                                <div>
+                                    <label class="label">Lavagem (%)</label>
+                                    <input type="number" id="washSharePct" class="input" value="50">
+                                </div>
+                                <div>
+                                    <label class="label">Secagem (%)</label>
+                                    <input type="number" id="drySharePct" class="input" value="50">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="rounded-2xl bg-neutral-100 p-4 text-sm">
+                            <label class="label">Ar-condicionado (BTU/h – inverter)</label>
+                            <select id="acSelected" class="input mt-2">
+                                <option value="9.000 BTU (Inverter)">9.000 BTU (Inverter)</option>
+                                <option value="12.000 BTU (Inverter)" selected>12.000 BTU (Inverter)</option>
+                                <option value="18.000 BTU (Inverter)">18.000 BTU (Inverter)</option>
+                                <option value="24.000 BTU (Inverter)">24.000 BTU (Inverter)</option>
+                                <option value="30.000 BTU (Inverter)">30.000 BTU (Inverter)</option>
+                            </select>
+                            <div class="mt-2 grid grid-cols-2 gap-2 text-xs">
+                                <div class="rounded-xl bg-white p-2">
+                                    <div class="text-neutral-500">Potência AC estimada</div>
+                                    <div class="font-medium"><span id="acInputKW">1.10</span> kW</div>
+                                </div>
+                                <div class="rounded-xl bg-white p-2">
+                                    <div class="text-neutral-500">Potência adicional total</div>
+                                    <div class="font-medium"><span id="extraPowerKW">1.33</span> kW</div>
+                                </div>
+                                <div class="rounded-xl bg-white p-2">
+                                    <div class="text-neutral-500">Custo mensal (energia)</div>
+                                    <div class="font-medium"><span id="extraEnergyMonthly">R$ 0,00</span></div>
+                                </div>
+                            </div>
+                            <div class="mt-2 text-[11px] text-neutral-500">Base: capacidade BTU → kW frio ÷ COP (padrão 3.2).</div>
+                        </div>
+                    </div>
+                    <div class="mt-4 rounded-2xl bg-neutral-100 p-4 text-sm">
+                        <p>
+                            <span class="font-medium">Margem unitária média:</span> <span id="marginUnit">R$ 0,00</span> (Preço <span id="priceDisplay">R$ 14,90</span> − Custo variável <span id="varUnitTotal">R$ 0,00</span>) •
+                            <span class="ml-2 font-medium">Ponto de equilíbrio:</span> <span id="peCycles">0</span> ciclos (<span id="peRevenue">R$ 0,00</span>)
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Custos Fixos -->
+            <div class="card">
+                <div class="card-content">
+                    <div class="mb-4 flex items-center justify-between">
+                        <h2>Custos Fixos</h2>
+                        <button id="addFixedCost" class="button button-secondary">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="12" y1="8" x2="12" y2="16"></line>
+                                <line x1="8" y1="12" x2="16" y2="12"></line>
+                            </svg>
+                            Adicionar custo
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4" id="fixedCostsContainer">
+                        <!-- Fixed costs will be dynamically added here -->
+                    </div>
+                    <div class="mt-4 rounded-2xl bg-neutral-100 p-4 text-sm">
+                        <p>
+                            <span class="font-medium">Total de custos fixos (inclui royalties):</span> <span id="totalFixedBase">R$ 0,00</span> •
+                            <span class="ml-2 font-medium">Royalties:</span> <span id="royaltiesDisplay">R$ 0,00</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cenários -->
+            <div class="card">
+                <div class="card-content">
+                    <div class="mb-4 flex items-center gap-3">
+                        <h2>Cenários</h2>
+                        <div class="rounded-full bg-neutral-100 px-3 py-1 text-xs">
+                            <span id="marginUnitBadge">R$ 0,00</span> margem/ciclo • PE: <span id="peCyclesBadge">0</span> ciclos (<span id="peRevenueBadge">R$ 0,00</span>)
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="scenariosContainer">
+                        <!-- Scenarios will be dynamically added here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Método -->
+            <div class="card">
+                <div class="card-content">
+                    <h2>Método de Cálculo</h2>
+                    <ul class="list-disc space-y-1 pl-6 text-sm text-neutral-700">
+                        <li>Custos variáveis <strong>fixos</strong> por ciclo (lavagem e secagem) conforme solicitado.</li>
+                        <li>Taxas sobre receita: 2% (recebimento) e 4% (impostos), fixas.</li>
+                        <li>Margem unitária = Preço − [pW×Custo(Lav) + pD×Custo(Sec)] − Preço×(2%+4%).</li>
+                        <li>PE (ciclos) = (Fixos + Energia adicional + Royalties) ÷ Margem unitária.</li>
+                        <li>Ciclos necessários para lucro alvo = (Fixos + Energia adicional + Royalties + Lucro alvo) ÷ Margem unitária.</li>
+                        <li>Capacidade mensal: Lavagem = lavadoras × (horas×60/35) × dias; Secagem = secadoras × (horas×60/45) × dias.</li>
+                        <li>Capacidade composta = min(Lavagem/pW, Secagem/pD).</li>
+                        <li>Energia adicional: <em>kW entrada AC (inverter)</em> × horas de operação × R$0,86/kWh.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <footer class="footer">
+                Feito para a rede Leve & Lave • Exporte os resultados em CSV.
+            </footer>
+        </div>
+    </div>
+
+    <!-- Modal DRE -->
+    <div id="dreModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="modal-header">
+                <h3 class="modal-title" id="dreModalTitle">DRE – Cenário</h3>
+                <p class="modal-description">Demonstrativo detalhado do cenário, organizado em tabela.</p>
+            </div>
+            <div class="overflow-x-auto">
+                <table id="dreTable">
+                    <!-- DRE table will be dynamically populated -->
+                </table>
+            </div>
+            <div class="mt-2 text-[11px] text-neutral-500">Premissas: 1 cliente ≈ 1 lavagem; taxas fixas 2% (receb.) + 4% (impostos); equipamentos ligados durante todo o período de funcionamento.</div>
+        </div>
+    </div>
+
+    <script>
+        // Constantes FIXAS (do pedido)
+        const COST_SABAO = 1.13; // R$ por ciclo (lavagem)
+        const COST_AMAC = 1.03; // R$ por ciclo (lavagem)
+        const COST_AGUA = 0.87; // R$ por ciclo (lavagem)
+        const COST_ENERGIA_L = 0.18; // R$ por ciclo (lavagem)
+        const COST_ENERGIA_S = 2.75; // R$ por ciclo (secagem)
+        const FEE_RATE = 0.02; // 2% taxa de recebimento (fixo)
+        const TAX_RATE = 0.04; // 4% impostos (fixo)
+        const ENERGY_RATE_KWH = 0.86; // R$ por kWh (fixo)
+        
+        // *** CUSTOS REMOVIDOS ***
+        const LED_WATTS = 0;
+        const LED_QTY = 0;
+        const TV_43_WATTS = 0;
+
+        // AC inverter base via fórmula (capacidade BTU -> kW frio / COP)
+        const BTU_PER_KW_COOLING = 3412; // BTU/h por kW de refrigeração
+        const DEFAULT_COP_INVERTER = 3.2; // suposição típica para inverter
+        const AC_OPTIONS = [
+            { label: "9.000 BTU (Inverter)", btus: 9000 },
+            { label: "12.000 BTU (Inverter)", btus: 12000 },
+            { label: "18.000 BTU (Inverter)", btus: 18000 },
+            { label: "24.000 BTU (Inverter)", btus: 24000 },
+            { label: "30.000 BTU (Inverter)", btus: 30000 },
+        ];
+
+        // Estado inicial
+        let state = {
+            pricePerCycle: 14.9,
+            royaltiesFixed: 0,
+            fixedCosts: [
+                { id: generateId(), name: "Aluguel", amount: 2500 },
+                { id: generateId(), name: "Internet", amount: 120 },
+                { id: generateId(), name: "Custo de seguro", amount: 80 },
+                { id: generateId(), name: "Custo com limpeza", amount: 700 },
+                { id: generateId(), name: "Custo com serviços contábeis", amount: 200 },
+                { id: generateId(), name: "Marketing", amount: 800 },
+                { id: generateId(), name: "Manutenção Preventiva", amount: 500 },
+            ],
+            acSelected: "12.000 BTU (Inverter)",
+            cop: DEFAULT_COP_INVERTER,
+            washers: 3,
+            dryers: 3,
+            operatingDays: 30,
+            is24h: false,
+            openTime: "08:00",
+            closeTime: "22:00",
+            washSharePct: 50,
+            drySharePct: 50,
+            scenarios: [
+                { name: "Cenário A", targetProfit: 0, isEditing: false },
+                { name: "Cenário B", targetProfit: 5000, isEditing: false },
+                { name: "Cenário C", targetProfit: 10000, isEditing: false },
+            ],
+        };
+
+        // Funções auxiliares
+        function generateId() {
+            return Math.random().toString(36).slice(2, 9);
+        }
+
+        function currency(v) {
+            return v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+        }
+
+        function parseTimeToHours(t) {
+            const [hh, mm] = t.split(":").map(Number);
+            if (isNaN(hh) || isNaN(mm)) return 0;
+            return hh + mm / 60;
+        }
+
+        function hoursDiff(start, end) {
+            const s = parseTimeToHours(start);
+            const e = parseTimeToHours(end);
+            let d = e - s;
+            if (d < 0) d += 24;
+            return d;
+        }
+
+        function coolingKWFromBTU(btus) {
+            return btus / BTU_PER_KW_COOLING;
+        }
+
+        function normalizeShares(w, d) {
+            let wt = Math.max(0, Math.min(100, w));
+            let dt = Math.max(0, Math.min(100, d));
+            const sum = wt + dt;
+            if (sum === 0) return { w: 50, d: 50 };
+            return { w: (wt / sum) * 100, d: (dt / sum) * 100 };
+        }
+
+        function buildCSV(headers, rows) {
+            return [headers.join(";"), ...rows.map((row) => row.join(";"))].join("\n");
+        }
+
+        // Cálculos
+        function calculateState() {
+            const hoursOpen = state.is24h ? 24 : hoursDiff(state.openTime, state.closeTime);
+            const monthlyHours = hoursOpen * state.operatingDays;
+            const acItem = AC_OPTIONS.find(o => o.label === state.acSelected) || AC_OPTIONS[1];
+            const acCoolingKW = coolingKWFromBTU(acItem.btus);
+            const acInputKW = state.cop > 0 ? acCoolingKW / state.cop : 0;
+            const lightsKW = (LED_QTY * LED_WATTS) / 1000;
+            const tvKW = TV_43_WATTS / 1000;
+            const extraPowerKW = acInputKW + lightsKW + tvKW;
+            const extraEnergyMonthly = extraPowerKW * monthlyHours * ENERGY_RATE_KWH;
+            const unitWashBase = COST_SABAO + COST_AMAC + COST_AGUA + COST_ENERGIA_L;
+            const unitDryBase = COST_ENERGIA_S;
+            const pW = state.washSharePct / 100;
+            const pD = state.drySharePct / 100;
+            const varUnitBaseWeighted = pW * unitWashBase + pD * unitDryBase;
+            const revRates = FEE_RATE + TAX_RATE;
+            const varUnitTotal = varUnitBaseWeighted + state.pricePerCycle * revRates;
+            const marginUnit = state.pricePerCycle - varUnitTotal;
+            const cyclesPerWasherPerDay = (hoursOpen * 60) / 35;
+            const cyclesPerDryerPerDay = (hoursOpen * 60) / 45;
+            const monthlyWashCap = state.washers * cyclesPerWasherPerDay * state.operatingDays;
+            const monthlyDryCap = state.dryers * cyclesPerDryerPerDay * state.operatingDays;
+            const monthlyCompositeCapacity = Math.min(
+                pW > 0 ? monthlyWashCap / pW : Infinity,
+                pD > 0 ? monthlyDryCap / pD : Infinity
+            );
+            const totalFixedBase = state.fixedCosts.reduce((acc, c) => acc + (Number(c.amount) || 0), 0) + state.royaltiesFixed;
+            const totalFixed = totalFixedBase + extraEnergyMonthly;
+            const peCycles = marginUnit > 0 ? totalFixed / marginUnit : Infinity;
+            const peRevenue = peCycles * state.pricePerCycle;
+            
+            const results = state.scenarios.map(s => {
+                const cyclesNeeded = marginUnit > 0 ? (totalFixed + s.targetProfit) / marginUnit : Infinity;
+                const revenue = cyclesNeeded * state.pricePerCycle;
+                const washCycles = cyclesNeeded * pW;
+                const dryCycles = cyclesNeeded * pD;
+                const varCostsBase = washCycles * unitWashBase + dryCycles * unitDryBase;
+                const varCostsRates = revenue * revRates;
+                const varCosts = varCostsBase + varCostsRates;
+                const fixed = totalFixed;
+                const profit = revenue - varCosts - fixed;
+                const utilizationComposite = monthlyCompositeCapacity > 0 ? cyclesNeeded / monthlyCompositeCapacity : 0;
+                const utilizationWash = monthlyWashCap > 0 ? washCycles / monthlyWashCap : 0;
+                const utilizationDry = monthlyDryCap > 0 ? dryCycles / monthlyDryCap : 0;
+                const cyclesPerDay = state.operatingDays > 0 ? cyclesNeeded / state.operatingDays : 0;
+                const washPerMachinePerDay = state.washers > 0 ? (washCycles / state.operatingDays) / state.washers : 0;
+                const dryPerMachinePerDay = state.dryers > 0 ? (dryCycles / state.operatingDays) / state.dryers : 0;
+                const clientsPerDay = washCycles / Math.max(1, state.operatingDays);
+                const clientsPerHour = hoursOpen > 0 ? clientsPerDay / hoursOpen : 0;
+                const marginPct = revenue > 0 ? profit / revenue : 0;
+                
+                return {
+                    scenario: s.name,
+                    targetProfit: s.targetProfit,
+                    cyclesNeeded, revenue, varCosts, fixed, profit, utilizationComposite, utilizationWash, utilizationDry,
+                    cyclesPerDay, washPerMachinePerDay, dryPerMachinePerDay, clientsPerDay, clientsPerHour, marginPct,
+                    dre: {
+                        receita: revenue,
+                        custosVar: {
+                            sabaoAmac: washCycles * (COST_SABAO + COST_AMAC), agua: washCycles * COST_AGUA,
+                            energiaLav: washCycles * COST_ENERGIA_L, energiaSec: dryCycles * COST_ENERGIA_S,
+                            taxaReceb: revenue * FEE_RATE, impostos: revenue * TAX_RATE,
+                        },
+                        custosFixos: {
+                            royalties: state.royaltiesFixed, energiaAdicional: extraEnergyMonthly,
+                        },
+                        lucro: profit, marginPct,
+                    },
+                };
+            });
+            
+            return {
+                hoursOpen, monthlyWashCap, monthlyDryCap, acInputKW, extraPowerKW, extraEnergyMonthly,
+                marginUnit, varUnitTotal, peCycles, peRevenue, totalFixedBase, unitWashBase, unitDryBase,
+                lightsKW, tvKW, results
+            };
+        }
+
+        // Renderização
+        function render() {
+            const calc = calculateState();
+            
+            document.getElementById('unitWashBase').textContent = currency(calc.unitWashBase);
+            document.getElementById('unitDryBase').textContent = currency(calc.unitDryBase);
+            document.getElementById('hoursOpen').textContent = calc.hoursOpen.toFixed(2);
+            document.getElementById('monthlyWashCap').textContent = Math.floor(calc.monthlyWashCap).toLocaleString("pt-BR");
+            document.getElementById('monthlyDryCap').textContent = Math.floor(calc.monthlyDryCap).toLocaleString("pt-BR");
+            document.getElementById('acInputKW').textContent = calc.acInputKW.toFixed(2);
+            document.getElementById('extraPowerKW').textContent = calc.extraPowerKW.toFixed(2);
+            document.getElementById('extraEnergyMonthly').textContent = currency(calc.extraEnergyMonthly);
+            document.getElementById('marginUnit').textContent = currency(calc.marginUnit);
+            document.getElementById('priceDisplay').textContent = currency(state.pricePerCycle);
+            document.getElementById('varUnitTotal').textContent = currency(calc.varUnitTotal);
+            document.getElementById('peCycles').textContent = Number.isFinite(calc.peCycles) ? Math.ceil(calc.peCycles).toLocaleString("pt-BR") : "não definido";
+            document.getElementById('peRevenue').textContent = Number.isFinite(calc.peRevenue) ? currency(calc.peRevenue) : "não definido";
+            document.getElementById('totalFixedBase').textContent = currency(calc.totalFixedBase);
+            document.getElementById('royaltiesDisplay').textContent = currency(state.royaltiesFixed);
+            document.getElementById('marginUnitBadge').textContent = currency(calc.marginUnit);
+            document.getElementById('peCyclesBadge').textContent = Number.isFinite(calc.peCycles) ? Math.ceil(calc.peCycles).toLocaleString("pt-BR") : "—";
+            document.getElementById('peRevenueBadge').textContent = Number.isFinite(calc.peRevenue) ? currency(calc.peRevenue) : "—";
+            
+            const fixedCostsContainer = document.getElementById('fixedCostsContainer');
+            fixedCostsContainer.innerHTML = '';
+            state.fixedCosts.forEach(c => {
+                const costCard = document.createElement('div');
+                costCard.className = 'cost-card';
+                costCard.innerHTML = `
+                    <div class="cost-info">
+                        <div class="cost-name" data-id="${c.id}" data-field="name">${c.name}</div>
+                        <div class="cost-value" data-id="${c.id}" data-field="amount">${currency(c.amount)}</div>
+                    </div>
+                    <div class="cost-actions">
+                        <button class="button button-ghost" data-id="${c.id}" data-action="edit" title="Editar">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+                        </button>
+                        <button class="button button-ghost" data-id="${c.id}" data-action="remove" title="Remover">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                        </button>
+                    </div>
+                `;
+                fixedCostsContainer.appendChild(costCard);
+            });
+            
+            const scenariosContainer = document.getElementById('scenariosContainer');
+            scenariosContainer.innerHTML = '';
+            state.scenarios.forEach((s, idx) => {
+                const r = calc.results[idx];
+                const scenarioDiv = document.createElement('div');
+                scenarioDiv.className = 'scenario-card';
+
+                let targetProfitHTML = '';
+                if (s.isEditing) {
+                    targetProfitHTML = `
+                        <input type="number" class="input" step="100" value="${s.targetProfit}" data-idx="${idx}" data-field="targetProfit">
+                        <button class="button button-primary" data-idx="${idx}" data-action="save-scenario" title="Salvar">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            Salvar
+                        </button>
+                    `;
+                } else {
+                    targetProfitHTML = `
+                        <div class="input" style="background-color: #f9fafb; display: flex; align-items: center;">${currency(s.targetProfit)}</div>
+                        <button class="button button-secondary" data-idx="${idx}" data-action="edit-scenario" title="Editar Lucro Alvo">
+                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+                             Editar
+                        </button>
+                    `;
+                }
+
+                scenarioDiv.innerHTML = `
+                    <div class="mb-2">
+                        <label class="label font-semibold text-base">${s.name}</label>
+                    </div>
+                    <div class="mb-2">
+                        <label class="label">Lucro alvo (R$)</label>
+                        <div class="flex gap-2">
+                           ${targetProfitHTML}
+                        </div>
+                    </div>
+                    <div class="mt-3 space-y-1 text-sm">
+                        <div class="info-row"><span>Ciclos necessários</span><span class="font-medium">${Number.isFinite(r.cyclesNeeded) ? Math.ceil(r.cyclesNeeded).toLocaleString("pt-BR") : "—"}</span></div>
+                        <div class="info-row"><span>Receita bruta</span><span class="font-medium">${currency(r.revenue)}</span></div>
+                        <div class="info-row"><span>Custos variáveis</span><span class="font-medium">${currency(r.varCosts)}</span></div>
+                        <div class="info-row"><span>Custos fixos (c/ energia adicional)</span><span class="font-medium">${currency(r.fixed)}</span></div>
+                        <div class="info-row"><span>Lucro operacional</span><span class="font-semibold ${r.profit >= 0 ? "text-emerald-600" : "text-rose-600"}">${currency(r.profit)}</span></div>
+                        <div class="info-row"><span>Margem de lucro</span><span class="font-medium">${(r.marginPct * 100).toFixed(2)}%</span></div>
+                        <div class="info-row"><span>Capacidade total utilizada</span><span class="font-medium">${(r.utilizationComposite * 100).toFixed(1)}%</span></div>
+                    </div>
+                    <button class="button button-outline mt-3 w-full" data-idx="${idx}" data-action="dre">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                        Ver DRE detalhado
+                    </button>
+                `;
+                scenariosContainer.appendChild(scenarioDiv);
+            });
+        }
+
+        function showDRE(idx) {
+            const calc = calculateState();
+            const r = calc.results[idx];
+            const s = state.scenarios[idx];
+            
+            document.getElementById('dreModalTitle').textContent = `DRE – ${s.name}`;
+            
+            const v = r.dre.custosVar;
+            const totalVar = v.sabaoAmac + v.agua + v.energiaLav + v.energiaSec + v.taxaReceb + v.impostos;
+            const totalFix = r.fixed;
+            
+            const dreTable = document.getElementById('dreTable');
+            dreTable.innerHTML = `
+                <thead>
+                    <tr class="text-left text-neutral-600"><th class="py-2 pr-2">Conta</th><th class="py-2 pl-2 text-right">Valor (R$)</th></tr>
+                </thead>
+                <tbody>
+                    <tr class="bg-neutral-100/60"><td colspan="2" class="py-1 text-[11px] uppercase tracking-wide text-neutral-600">Receita</td></tr>
+                    <tr><td class="py-1 pr-2">Receita Bruta</td><td class="py-1 pl-2 text-right font-medium">${currency(r.dre.receita)}</td></tr>
+                    <tr class="bg-neutral-100/60"><td colspan="2" class="py-1 text-[11px] uppercase tracking-wide text-neutral-600">Custos Variáveis</td></tr>
+                    <tr><td class="py-1 pr-2">Sabão + Amaciante</td><td class="py-1 pl-2 text-right">${currency(v.sabaoAmac)}</td></tr>
+                    <tr><td class="py-1 pr-2">Água</td><td class="py-1 pl-2 text-right">${currency(v.agua)}</td></tr>
+                    <tr><td class="py-1 pr-2">Energia (lavagem)</td><td class="py-1 pl-2 text-right">${currency(v.energiaLav)}</td></tr>
+                    <tr><td class="py-1 pr-2">Energia (secagem)</td><td class="py-1 pl-2 text-right">${currency(v.energiaSec)}</td></tr>
+                    <tr><td class="py-1 pr-2">Taxa de recebimento (2%)</td><td class="py-1 pl-2 text-right">${currency(v.taxaReceb)}</td></tr>
+                    <tr><td class="py-1 pr-2">Impostos (4%)</td><td class="py-1 pl-2 text-right">${currency(v.impostos)}</td></tr>
+                    <tr class="border-t"><td class="py-1 pr-2 font-medium">Total de Custos Variáveis</td><td class="py-1 pl-2 text-right font-medium">${currency(totalVar)}</td></tr>
+                    <tr class="bg-neutral-100/60"><td colspan="2" class="py-1 text-[11px] uppercase tracking-wide text-neutral-600">Despesas Fixas</td></tr>
+                    ${state.fixedCosts.map(c => `<tr><td class="py-1 pr-2">${c.name}</td><td class="py-1 pl-2 text-right">${currency(c.amount)}</td></tr>`).join('')}
+                    <tr><td class="py-1 pr-2">Royalties (fixo)</td><td class="py-1 pl-2 text-right">${currency(state.royaltiesFixed)}</td></tr>
+                    <tr><td class="py-1 pr-2">Energia adicional (AC)</td><td class="py-1 pl-2 text-right">${currency(r.dre.custosFixos.energiaAdicional)}</td></tr>
+                    <tr class="border-t"><td class="py-1 pr-2 font-medium">Total de Despesas Fixas</td><td class="py-1 pl-2 text-right font-medium">${currency(totalFix)}</td></tr>
+                    <tr class="bg-neutral-100/60"><td colspan="2" class="py-1 text-[11px] uppercase tracking-wide text-neutral-600">Resultado</td></tr>
+                    <tr><td class="py-1 pr-2 font-semibold">Lucro Operacional</td><td class="py-1 pl-2 text-right font-semibold ${r.profit >= 0 ? "text-emerald-600" : "text-rose-600"}">${currency(r.profit)}</td></tr>
+                    <tr><td class="py-1 pr-2">Margem sobre Receita</td><td class="py-1 pl-2 text-right">${(r.marginPct * 100).toFixed(2)}%</td></tr>
+                </tbody>
+            `;
+            
+            document.getElementById('dreModal').style.display = 'flex';
+        }
+
+        function exportCSV() {
+            const calc = calculateState();
+            const headers = ["Cenário", "Lucro alvo (R$)", "Ciclos/mês", "Receita Bruta (R$)", "Custos Var. (R$)", "Custos Fixos (R$)", "Lucro Operacional (R$)", "Margem (%)", "Capacidade total utilizada (%)"];
+            const rows = calc.results.map(r => [
+                r.scenario, r.targetProfit.toFixed(2), Math.ceil(r.cyclesNeeded), r.revenue.toFixed(2), r.varCosts.toFixed(2),
+                r.fixed.toFixed(2), r.profit.toFixed(2), (r.marginPct * 100).toFixed(2), (r.utilizationComposite * 100).toFixed(2)
+            ]);
+            const csv = buildCSV(headers, rows);
+            const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "projecao_leve_lave_resultados.csv";
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            URL.revokeObjectURL(url);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const inputs = ['pricePerCycle', 'royaltiesFixed', 'washers', 'dryers', 'operatingDays', 'openTime', 'closeTime', 'washSharePct', 'drySharePct', 'acSelected'];
+            inputs.forEach(id => {
+                document.getElementById(id).addEventListener('input', (event) => {
+                    if (id.includes('Pct')) {
+                        const val = Number(event.target.value);
+                        const otherId = id === 'washSharePct' ? 'drySharePct' : 'washSharePct';
+                        const { w, d } = normalizeShares(id === 'washSharePct' ? val : 100 - val, id === 'drySharePct' ? val : 100 - val);
+                        state.washSharePct = w;
+                        state.drySharePct = d;
+                        document.getElementById('washSharePct').value = w;
+                        document.getElementById('drySharePct').value = d;
+                    } else {
+                        state[id] = typeof state[id] === 'number' ? Number(event.target.value) : event.target.value;
+                    }
+                    render();
+                });
+            });
+
+            document.getElementById('is24h').addEventListener('change', (e) => {
+                state.is24h = e.target.checked;
+                document.getElementById('is24hText').textContent = state.is24h ? "Sim" : "Não";
+                document.getElementById('openTimeContainer').style.display = state.is24h ? "none" : "block";
+                document.getElementById('closeTimeContainer').style.display = state.is24h ? "none" : "block";
+                render();
+            });
+            
+            document.getElementById('exportCSV').addEventListener('click', exportCSV);
+            
+            document.getElementById('addFixedCost').addEventListener('click', () => {
+                state.fixedCosts.push({ id: generateId(), name: "Novo custo", amount: 0 });
+                render();
+            });
+            
+            document.addEventListener('click', (e) => {
+                const target = e.target;
+                const removeButton = target.closest('[data-action="remove"]');
+                const editButton = target.closest('[data-action="edit"]');
+                const dreButton = target.closest('[data-action="dre"]');
+                const editScenarioButton = target.closest('[data-action="edit-scenario"]');
+                const saveScenarioButton = target.closest('[data-action="save-scenario"]');
+
+                if (removeButton && removeButton.dataset.id) {
+                    state.fixedCosts = state.fixedCosts.filter(c => c.id !== removeButton.dataset.id);
+                    render();
+                } else if (editButton) {
+                    const id = editButton.dataset.id;
+                    const costCard = editButton.closest('.cost-card');
+                    if (costCard.classList.contains('editing')) return;
+
+                    const costNameElement = costCard.querySelector('.cost-name');
+                    const costValueElement = costCard.querySelector('.cost-value');
+                    costCard.classList.add('editing');
+                    
+                    const nameInput = document.createElement('input');
+                    nameInput.type = 'text';
+                    nameInput.className = 'editable cost-name-input';
+                    nameInput.value = costNameElement.textContent;
+                    
+                    const valueInput = document.createElement('input');
+                    valueInput.type = 'number';
+                    valueInput.className = 'editable cost-value-input';
+                    valueInput.step = '0.01';
+                    valueInput.value = state.fixedCosts.find(c => c.id === id).amount;
+                    
+                    costNameElement.innerHTML = '';
+                    costNameElement.appendChild(nameInput);
+                    costValueElement.innerHTML = '';
+                    costValueElement.appendChild(valueInput);
+                    
+                    nameInput.focus();
+                    nameInput.select();
+                    
+                    const saveEdit = () => {
+                        const cost = state.fixedCosts.find(c => c.id === id);
+                        if (cost) {
+                            cost.name = nameInput.value.trim() || cost.name;
+                            cost.amount = Number(valueInput.value) >= 0 ? Number(valueInput.value) : cost.amount;
+                            render();
+                        }
+                    };
+                    
+                    valueInput.addEventListener('blur', saveEdit);
+                    nameInput.addEventListener('keypress', (event) => { if (event.key === 'Enter') { event.preventDefault(); valueInput.focus(); valueInput.select(); } });
+                    valueInput.addEventListener('keypress', (event) => { if (event.key === 'Enter') { event.preventDefault(); saveEdit(); } });
+                } else if (dreButton) {
+                    showDRE(Number(dreButton.dataset.idx));
+                } else if (editScenarioButton) {
+                    const idx = Number(editScenarioButton.dataset.idx);
+                    state.scenarios.forEach((s, i) => s.isEditing = i === idx);
+                    render();
+                } else if (saveScenarioButton) {
+                    const idx = Number(saveScenarioButton.dataset.idx);
+                    const scenarioCard = saveScenarioButton.closest('.scenario-card');
+                    const input = scenarioCard.querySelector('input[data-field="targetProfit"]');
+                    state.scenarios[idx].targetProfit = Number(input.value);
+                    state.scenarios[idx].isEditing = false;
+                    render();
+                }
+            });
+            
+            document.querySelector('.close-modal').addEventListener('click', () => { document.getElementById('dreModal').style.display = 'none'; });
+            window.addEventListener('click', (e) => { if (e.target === document.getElementById('dreModal')) { document.getElementById('dreModal').style.display = 'none'; } });
+            
+            render();
+        });
+    </script>
+</body>
+</html>
+
